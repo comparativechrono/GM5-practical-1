@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GM5 Practical 1: First steps on the Linux command line</title>
+<meta name="description" content="GM5 Bioinformatics, Practical 1: a Unix scavenger hunt in a Linux terminal that runs in your browser, for revision after the course.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2320384E'/%3E%3Crect x='21' y='23' width='27' height='27' fill='none' stroke='%23F5FAFC' stroke-width='9'/%3E%3Ccircle cx='93' cy='36.5' r='13.5' fill='none' stroke='%23F5FAFC' stroke-width='9'/%3E%3Cpath d='M48 36.5H79.5M64 36.5V75' fill='none' stroke='%23F5FAFC' stroke-width='9'/%3E%3Crect x='49' y='75' width='30' height='30' fill='%2362D5BD'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/genomics.css">
+<link rel="stylesheet" href="assets/css/wb.css">
+<link rel="stylesheet" href="assets/css/gm5.css">
+</head>
+<body class="gm5" data-page="p1" data-title="GM5 Practical 1: First steps on the Linux command line" data-answers="show">
+<div class="app">
+
+  <header class="topbar">
+    <button class="tbtn top-toggle" id="helpToggle" type="button" title="Show or hide the instructions (Ctrl+\)" aria-controls="helpPane" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+    <a class="brand" href="./" title="GM5 Practical 1">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="26" fill="#20384E"/><rect x="21" y="23" width="27" height="27" fill="none" stroke="#F5FAFC" stroke-width="7"/><circle cx="93" cy="36.5" r="13.5" fill="none" stroke="#F5FAFC" stroke-width="7"/><path d="M48 36.5H79.5M64 36.5V75" fill="none" stroke="#F5FAFC" stroke-width="7"/><rect x="49" y="75" width="30" height="30" fill="#62D5BD"/></svg>
+      <div>
+        <div class="brand-title">GM5 Practical 1</div>
+        <div class="brand-sub">First steps on the Linux command line</div>
+      </div>
+    </a>
+    <div class="spacer"></div>
+    <div class="progress-wrap" title="Steps and questions done (saved in this browser)"><span class="progress-label">0% done</span><div class="progress"><i></i></div></div>
+    <span class="store-status" id="storeStatus" title="Your files are kept in this browser, on this computer"></span>
+    <button class="btn" id="answersBtn" type="button" title="Download or copy your answers"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>My answers</span></button>
+    <button class="btn" id="userBtn" type="button" title="Your name in the terminal"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="user-name">user</span></button>
+    <button class="btn" id="projectBtn" type="button" title="Download all your files, or start afresh"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7l-4 9z"/><path d="M3 19l3.5-8H22l-3.5 8z"/></svg><span>My files</span></button>
+    <button class="btn" id="fullBtn" type="button" title="Full screen"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Full screen</span></button>
+  </header>
+
+  <div class="main">
+    <aside class="tut help-pane" id="helpPane" aria-label="Instructions">
+      <nav class="ch-nav" aria-label="Chapters"><button class="icon-btn help-collapse" id="helpCollapse" type="button" title="Hide the instructions, so that the terminal fills the window (Ctrl+\)"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg></button></nav>
+<!-- =====================================================================
+     0 · START HERE
+     ===================================================================== -->
+<section class="chapter" id="start" data-num="0" data-title="Start here" data-bench="terminal">
+  <h1>First steps on the Linux command line</h1>
+  <div class="meta-row"><span class="pill time">About an hour</span><span class="pill">Nothing to install</span><span class="pill">Chrome, Edge, Firefox or Safari on a laptop or desktop</span></div>
+  <p class="lede">This is the first practical of GM5 Bioinformatics, set up so that you can do it again after the course. It teaches the basics of working on the Linux command line, and the commands you learn here are the ones you use in every practical that follows.</p>
+  <p>The terminal on the right is a Linux terminal running bash inside this web page. The exercise files are already in the folder <code>unix_tutorial</code> in your home directory, as they were on the course VM.</p>
+
+  <div class="callout info">
+    <div class="co-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>How this page works</div>
+    <ul>
+      <li>Read the instructions on the left and type the commands into the terminal on the right. Click in the terminal first, so that what you type goes there.</li>
+      <li>A <button class="do showme" type="button" data-term="ls">show me</button> button types a command into the terminal for you, and you press <span class="kbd">Enter</span> to run it. Try typing the command yourself first, because typing it is how you learn it.</li>
+      <li>The steps of each exercise tick themselves when the page sees you do them, and you can tick them yourself. Your answers and your files are saved in this browser, so you can close the page and carry on later on this computer. <b>My answers</b> at the top downloads your answers.</li>
+    </ul>
+  </div>
+
+  <h2 id="task">The task</h2>
+  <p>Hidden in the exercises is a word of <b>22 characters</b>. Each exercise reveals one or more of them, and every exercise can be solved on the command line. Type each character into its box when you find it. A box turns green when the character in it is right.</p>
+  <div class="word" data-from="1" data-to="22"></div>
+  <p class="word-done" hidden><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg> All 22 characters are right. Chapter 7 asks what the word is.</p>
+
+  <h2 id="guide">Using this guide</h2>
+  <p>Commands for you to type look like <code>cd exercise_1</code>. Text in angle brackets is a placeholder, which you replace, brackets included, with what it describes. For <code>cd &lt;directory_name&gt;</code> you would type <code>cd exercise_1</code> to go into the directory exercise_1.</p>
+  <div class="callout concept">
+    <div class="co-t">The Tab key</div>
+    <p>Type the first few letters of a file or directory name and press <span class="kbd">Tab</span>: the terminal completes the name for you. It is faster than typing the whole name, and it avoids typing mistakes. <span class="kbd">↑</span> and <span class="kbd">↓</span> bring back the commands you typed before.</p>
+  </div>
+  <p>The questions (Q1.1 to Q1.7) have a box for your answer. Once you have written your own answer, <b>Show answer</b> shows the one we expected.</p>
+  <div class="name-field"><label for="studentName"><b>Your name</b> (if you want it on your downloaded answers):</label> <input id="studentName" type="text" data-student-name autocomplete="name"></div>
+
+  <h2 id="differences">How this terminal differs from the course VM</h2>
+  <ul>
+    <li>The commands are the real GNU programs (<code>grep</code>, <code>sort</code>, <code>diff</code>, <code>awk</code> and the others), compiled to run in your browser, and the shell understands what bash understands. Nothing you type leaves your computer, apart from <code>ping</code>, which contacts the server you name.</li>
+    <li>The tutorial's check programs are Python scripts. This site has no Python, so when you run one of them the terminal carries out the same steps itself and prints what the script prints. If you change a script, it no longer runs here.</li>
+    <li>A web page cannot see your computer's disks or the programs running on it, and it cannot send ping's network messages. On this page <code>df</code> shows the browser storage where your files are kept, <code>top</code> and <code>ps</code> show the terminal's own programs, and <code>ping</code> looks up the server's real address and then times web requests to it. Each of them says what it shows when you use it.</li>
+    <li>In nano, Chrome and Edge keep <span class="kbd">Ctrl</span>+<span class="kbd">W</span>, <span class="kbd">Ctrl</span>+<span class="kbd">T</span> and <span class="kbd">Ctrl</span>+<span class="kbd">N</span> for themselves, so avoid those keys. Saving with <span class="kbd">Ctrl</span>+<span class="kbd">O</span> and leaving with <span class="kbd">Ctrl</span>+<span class="kbd">X</span> work as they do on the VM.</li>
+  </ul>
+  <p>To do the exercises again from the beginning, put back a fresh copy of the tutorial's files. This deletes what you changed in <code>~/unix_tutorial</code>. <button class="btn small" type="button" data-fresh-tutorial>Put back a fresh copy of unix_tutorial</button></p>
+  <p>You can also download the files, <a href="data/unix_tutorial.zip" download>unix_tutorial.zip</a>, and do the exercises on any Linux or Mac computer (unzip them in your home directory; the check programs need Python 3).</p>
+
+  <h2 id="week">The rest of the week</h2>
+  <p>The other practicals of the course, from quality control of the proband's reads to the trio analysis, are on a site of their own, <a href="https://comparativechrono.github.io/GM5-practicals-2-7/" target="_blank" rel="noopener">GM5 Practicals 2 to 7</a>.</p>
+
+  <p class="footnote">This tutorial was adapted from a manual shared through Academis (<a href="https://www.academis.eu" target="_blank" rel="noopener">www.academis.eu</a>) and created by Kristian Rother for participants in a bioinformatics workshop organised by Janusz M. Bujnicki for the EURASNET consortium in 2010. The authors of that manual thank the organisers and all course participants, Joachim Jacob for reviewing the material, and the German Academic Exchange Service (DAAD) for financial support. Version 2.0, November 2026. © 2021–2026 Department of Medical Genetics, released under the conditions of the <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 3.0 licence</a>.</p>
+</section>
+
+<!-- =====================================================================
+     1 · DIRECTORIES AND FILES
+     ===================================================================== -->
+<section class="chapter" id="files" data-num="1" data-title="Files" data-bench="terminal" hidden>
+  <h1>Directories and files</h1>
+  <div class="meta-row"><span class="pill time">About 15 minutes</span><span class="pill">Characters 1 to 4</span></div>
+  <p class="lede">The terminal starts in your <b>home directory</b>. You will look around, go into the tutorial folder, find files that are hidden, run a program and find out how big a file is.</p>
+
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Look around</div>
+    <ol class="steps">
+      <li data-task="f-cd" data-auto="term:command line=cd code=0">Go to your home directory with <code>cd</code> on its own. <button class="do showme" type="button" data-term="cd">show me</button></li>
+      <li data-task="f-ls" data-auto="term:command name=ls cwd=~ code=0">List what is there with <code>ls</code>. <button class="do showme" type="button" data-term="ls">show me</button></li>
+      <li data-task="f-cdtut" data-auto="term:command line~cd unix_tutorial code=0">Go into the tutorial folder with <code>cd unix_tutorial</code>. <button class="do showme" type="button" data-term="cd unix_tutorial">show me</button></li>
+      <li data-task="f-lstut" data-auto="term:command name=ls cwd=~/unix_tutorial code=0">List what is in it with <code>ls</code>. <button class="do showme" type="button" data-term="ls">show me</button></li>
+    </ol>
+  </div>
+
+  <h2 id="f-move">1.1 Move between directories</h2>
+  <p>The first character is hidden in a directory called <code>solution_1.1</code>, somewhere inside the directory <code>exercise_1</code>. Use <code>cd &lt;directory_name&gt;</code> to move into a directory and <code>ls</code> to list what it contains, until you find it. If you go into the wrong directory, <code>cd ..</code> takes you back up one level, and <code>cd</code> on its own takes you back to your home directory.</p>
+  <dl class="cmds">
+    <dt>cd &lt;directory_name&gt;</dt><dd>go into a directory</dd>
+    <dt>ls</dt><dd>list what is in the directory you are in</dd>
+    <dt>cd ..</dt><dd>go up one level</dd>
+    <dt>pwd</dt><dd>print the working directory: where am I?</dd>
+  </dl>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Find solution_1.1</div>
+    <ol class="steps">
+      <li data-task="f-sol" data-auto="term:command cwd~solution_1.1 code=0">Move through <code>exercise_1</code> and its directories until you are in <code>solution_1.1</code>. <code>pwd</code> tells you where you are.</li>
+      <li data-task="f-c1" data-check="word:1-1">List what is in <code>solution_1.1</code> and type the first character into box 1 below.</li>
+    </ol>
+  </div>
+
+  <h2 id="f-hidden">1.2 Show hidden files</h2>
+  <p>Files whose names start with a dot are hidden: a plain <code>ls</code> does not show them. The second character is hidden in the same directory as the first. List every file, hidden ones included, with <code>ls -a</code>.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>The hidden file</div>
+    <ol class="steps">
+      <li data-task="f-lsa" data-auto="term:command line~ls -a cwd~solution_1.1 code=0">In <code>solution_1.1</code>, run <code>ls -a</code>. <button class="do showme" type="button" data-term="ls -a">show me</button></li>
+      <li data-task="f-c2" data-check="word:2-2">Type the second character into box 2.</li>
+    </ol>
+  </div>
+  <p class="hint"><code>ls -a</code> also lists <code>.</code>, the directory you are in, and <code>..</code>, the one above it.</p>
+
+  <h2 id="f-run">1.3 Run a program</h2>
+  <p>Go to the directory <code>exercise_1/directoryB</code>. Among its contents is a program, and running it gives you the third character. To run a program that is in the directory you are in, type <code>./</code> and then its name: <code>./&lt;program_name&gt;</code>.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Run the program</div>
+    <ol class="steps">
+      <li data-task="f-cdB" data-auto="term:command cwd~exercise_1/directoryB code=0">Go to <code>~/unix_tutorial/exercise_1/directoryB</code> and list what is there. <button class="do showme" type="button" data-term="cd ~/unix_tutorial/exercise_1/directoryB">show me</button></li>
+      <li data-task="f-prog" data-auto="p1:char n=3">Run the program with <code>./</code> in front of its name. <button class="do showme" type="button" data-term="./program">show me</button></li>
+      <li data-task="f-c3" data-check="word:3-3">Type the third character into box 3.</li>
+    </ol>
+  </div>
+  <p class="hint"><code>./</code> means “in this directory”. Without it, Linux only looks for programs in its usual places, the directories listed in your PATH.</p>
+
+  <h2 id="f-size">1.4 Find out how big a file is</h2>
+  <p>Go to <code>exercise_1/directoryC</code>. The fourth character depends on the size of the text file in this directory. <code>ls -l</code> lists files in long format: their permissions, owner, size in bytes, and the date and time of the last change. Then run <code>./file_size_check</code>, which asks you for the size of the file in bytes. Type the number and press <span class="kbd">Enter</span>.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>How many bytes?</div>
+    <ol class="steps">
+      <li data-task="f-lsl" data-auto="term:command line~ls -l cwd~directoryC code=0">Go to <code>~/unix_tutorial/exercise_1/directoryC</code> and run <code>ls -l</code>. <button class="do showme" type="button" data-term="cd ~/unix_tutorial/exercise_1/directoryC">show me</button></li>
+      <li data-task="f-size" data-auto="p1:char n=4">Run <code>./file_size_check</code> and give it the size of the text file. <button class="do showme" type="button" data-term="./file_size_check">show me</button></li>
+      <li data-task="f-c4" data-check="word:4-4">Type the fourth character into box 4.</li>
+    </ol>
+  </div>
+  <div class="word" data-from="1" data-to="4"></div>
+
+  <div class="q" data-q="q1-1" data-label="Q1.1">
+    <div class="q-text">What are characters 1 to 4 of the solution, and where did you find each one?</div>
+    <div class="q-model"><p><b>APTE</b>. A is the name of the file <code>the_first_character_is_A</code> in <code>exercise_1/directoryB/solution_1.1</code>. P is the hidden file <code>.the_second_character_is_P</code> in the same directory, which only <code>ls -a</code> shows. T is printed by <code>./program</code> in <code>directoryB</code>. E comes from <code>./file_size_check</code>: <code>text_file.txt</code> in <code>directoryC</code> is 66 bytes (the program accepts 65 to 67).</p></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     2 · EDIT TEXT FILES
+     ===================================================================== -->
+<section class="chapter" id="edit" data-num="2" data-title="Editing" data-bench="terminal" hidden>
+  <h1>Edit text files</h1>
+  <div class="meta-row"><span class="pill time">About 10 minutes</span><span class="pill">Characters 5 and 6</span></div>
+  <p class="lede">You will read a text file in two ways, then write a file of your own with the text editor nano.</p>
+  <p>Go back to the top of the tutorial folder, then into <code>exercise_2</code>:</p>
+  <pre class="code" data-run="term-run">cd ~/unix_tutorial
+cd exercise_2</pre>
+  <p class="hint"><code>~</code> is short for your home directory, so <code>cd ~/unix_tutorial</code> works from anywhere.</p>
+
+  <h2 id="e-read">2.1 See what is in a text file</h2>
+  <p>The fifth character is in the text file <code>solution_2.1.txt</code>. <code>more &lt;filename&gt;</code> shows a file one screen at a time: press the space bar for the next screen and <span class="kbd">q</span> to quit. <code>cat &lt;filename&gt;</code> prints the whole file.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Read the file</div>
+    <ol class="steps">
+      <li data-task="e-cd" data-auto="term:command cwd=~/unix_tutorial/exercise_2 code=0">Go to <code>~/unix_tutorial/exercise_2</code>. <button class="do showme" type="button" data-term="cd ~/unix_tutorial/exercise_2">show me</button></li>
+      <li data-task="e-more" data-auto="term:command line~solution_2.1 code=0">Look at <code>solution_2.1.txt</code> with <code>more</code> or <code>cat</code>. <button class="do showme" type="button" data-term="cat solution_2.1.txt">show me</button></li>
+      <li data-task="e-c5" data-check="word:5-5">Type the fifth character into box 5.</li>
+    </ol>
+  </div>
+
+  <h2 id="e-nano">2.2 Create and edit a text file</h2>
+  <p>For the sixth character, create a text file in <code>exercise_2</code> that contains only the phrase <i>Please give me solution 2.2</i>. Use the text editor <b>nano</b>: <code>nano &lt;filename&gt;</code> opens it, with the name you choose for the new file. Type the phrase, save the file with <span class="kbd">Ctrl</span>+<span class="kbd">O</span> and then <span class="kbd">Enter</span>, and leave nano with <span class="kbd">Ctrl</span>+<span class="kbd">X</span>. Then run <code>./text_file_check</code>.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Write a file with nano</div>
+    <ol class="steps">
+      <li data-task="e-nano" data-auto="nano:saved path~/exercise_2/">Open nano with a name for your file, for example <code>nano my_phrase.txt</code>, type the phrase and save it with <span class="kbd">Ctrl</span>+<span class="kbd">O</span> and <span class="kbd">Enter</span>. <button class="do showme" type="button" data-term="nano my_phrase.txt">show me</button></li>
+      <li data-task="e-exit" data-auto="term:command name=nano code=0">Leave nano with <span class="kbd">Ctrl</span>+<span class="kbd">X</span>.</li>
+      <li data-task="e-check" data-auto="p1:char n=6">Run <code>./text_file_check</code>. <button class="do showme" type="button" data-term="./text_file_check">show me</button></li>
+      <li data-task="e-c6" data-check="word:6-6">Type the sixth character into box 6.</li>
+    </ol>
+  </div>
+  <div class="callout concept">
+    <div class="co-t">Manual pages</div>
+    <p>To read the manual page of a command, type <code>man &lt;command&gt;</code>, for example <code>man ls</code>. On the VM you press <span class="kbd">q</span> to leave it.</p>
+  </div>
+  <div class="word" data-from="5" data-to="6"></div>
+  <div class="q" data-q="q1-2" data-label="Q1.2">
+    <div class="q-text">What are characters 5 and 6?</div>
+    <div class="q-model"><p><b>NO</b>. N is written in <code>solution_2.1.txt</code>. O comes from <code>./text_file_check</code> once a file that contains the phrase is saved in <code>exercise_2</code>; upper or lower case both work.</p></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     3 · COPY AND REMOVE FILES
+     ===================================================================== -->
+<section class="chapter" id="copy" data-num="3" data-title="Copying" data-bench="terminal" hidden>
+  <h1>Copy and remove files</h1>
+  <div class="meta-row"><span class="pill time">About 10 minutes</span><span class="pill">Characters 7 to 10</span></div>
+  <p class="lede">You will make a directory, copy a file into it, and delete files one at a time and several at once.</p>
+  <pre class="code" data-run="term-run">cd ~/unix_tutorial/exercise_3</pre>
+
+  <h2 id="c-copy">3.1 Make a directory and copy a file into it</h2>
+  <p>For the next two characters, make a directory called <code>solution</code> inside <code>exercise_3</code> and copy the file <code>code.txt</code> into it. <code>mkdir &lt;directory_name&gt;</code> makes a directory and <code>cp &lt;file&gt; &lt;destination&gt;</code> copies a file. Check with <code>ls solution/</code> that the copy is there, then run <code>./check_code</code>.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Make and copy</div>
+    <ol class="steps">
+      <li data-task="c-cd" data-auto="term:command cwd=~/unix_tutorial/exercise_3 code=0">Go to <code>~/unix_tutorial/exercise_3</code>. <button class="do showme" type="button" data-term="cd ~/unix_tutorial/exercise_3">show me</button></li>
+      <li data-task="c-mkdir" data-auto="term:command name=mkdir line~solution code=0">Make the directory <code>solution</code>. <button class="do showme" type="button" data-term="mkdir solution">show me</button></li>
+      <li data-task="c-cp" data-auto="term:command name=cp line~code.txt code=0">Copy <code>code.txt</code> into it. <button class="do showme" type="button" data-term="cp code.txt solution/">show me</button></li>
+      <li data-task="c-ls" data-auto="term:command name=ls line~solution code=0">Check the copy is there with <code>ls solution/</code>. <button class="do showme" type="button" data-term="ls solution/">show me</button></li>
+      <li data-task="c-check" data-auto="p1:char n=7">Run <code>./check_code</code>. <button class="do showme" type="button" data-term="./check_code">show me</button></li>
+      <li data-task="c-c78" data-check="word:7-8">Type characters 7 and 8 into their boxes.</li>
+    </ol>
+  </div>
+
+  <h2 id="c-rm">3.2 Remove files</h2>
+  <p>The file <code>junk.txt</code> contains nothing useful: delete it with <code>rm &lt;filename&gt;</code>. The directory <code>data</code> holds more junk files. To remove several files at once, use <code>*</code> as a <b>wildcard</b>, which stands for any characters: for example, <code>rm pro*</code> would delete <code>profile</code>, <code>protein.txt</code> and <code>prototype.doc</code>. When <code>junk.txt</code> and the files in <code>data</code> are gone, run <code>./check_junk</code> for characters 9 and 10.</p>
+  <div class="callout warn">
+    <div class="co-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>There is no wastebasket</div>
+    <p>Linux has no wastebasket: a deleted file cannot be recovered.</p>
+  </div>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Delete the junk</div>
+    <ol class="steps">
+      <li data-task="c-rmjunk" data-auto="term:command name=rm line~junk.txt code=0">Delete <code>junk.txt</code>. <button class="do showme" type="button" data-term="rm junk.txt">show me</button></li>
+      <li data-task="c-rmdata" data-auto="term:command name=rm line~data/ code=0">Delete the files in <code>data</code> with a wildcard. Look at their names with <code>ls data</code> first.</li>
+      <li data-task="c-junk" data-auto="p1:char n=10">Run <code>./check_junk</code>. <button class="do showme" type="button" data-term="./check_junk">show me</button></li>
+      <li data-task="c-c910" data-check="word:9-10">Type characters 9 and 10 into their boxes.</li>
+    </ol>
+  </div>
+  <p class="hint"><code>rmdir &lt;directory&gt;</code> removes an empty directory, and <code>rm -r &lt;directory&gt;</code> removes a directory and everything in it. Combined with <code>*</code>, <code>rm -r</code> can wipe out all your data with one mistyped command, so use it with care.</p>
+  <div class="word" data-from="7" data-to="10"></div>
+  <div class="q" data-q="q1-3" data-label="Q1.3">
+    <div class="q-text">What are characters 7 to 10?</div>
+    <div class="q-model"><p><b>DYTE</b>. <code>./check_code</code> turns the numbers in <code>solution/code.txt</code> (68 and 89) into D and Y. <code>./check_junk</code> gives T once <code>junk.txt</code> is deleted and E once <code>data</code> is empty, for example after <code>rm data/junk_data_*</code> or <code>rm data/*</code>.</p></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     4 · PROCESS TEXT DATA
+     ===================================================================== -->
+<section class="chapter" id="text" data-num="4" data-title="Text" data-bench="terminal" hidden>
+  <h1>Process text data</h1>
+  <div class="meta-row"><span class="pill time">About 10 minutes</span><span class="pill">Characters 11 to 13</span></div>
+  <p class="lede">You will compare two files, sort the lines of a file and pick out the lines that contain a word.</p>
+  <pre class="code" data-run="term-run">cd ~/unix_tutorial/exercise_4</pre>
+
+  <h2 id="t-diff">4.1 Compare two files</h2>
+  <p><code>foo_long.txt</code> and <code>foo_short.txt</code> are two versions of the same text. Look at them with <code>more</code> first if you like, then show how they differ with <code>diff foo_long.txt foo_short.txt</code>. Lines starting with <code>&lt;</code> come from the first file and lines starting with <code>&gt;</code> from the second. The 11th character is the first letter of the third word from the end of the diff output.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>diff</div>
+    <ol class="steps">
+      <li data-task="t-cd" data-auto="term:command cwd=~/unix_tutorial/exercise_4 code=0">Go to <code>~/unix_tutorial/exercise_4</code>. <button class="do showme" type="button" data-term="cd ~/unix_tutorial/exercise_4">show me</button></li>
+      <li data-task="t-diff" data-auto="term:command name=diff">Compare the two files with <code>diff</code>. <button class="do showme" type="button" data-term="diff foo_long.txt foo_short.txt">show me</button></li>
+      <li data-task="t-c11" data-check="word:11-11">Type the 11th character into its box.</li>
+    </ol>
+  </div>
+
+  <h2 id="t-sort">4.2 Sort a file</h2>
+  <p><code>sort</code> puts the lines of a file in alphabetical order. Sort <code>10000_lines_b.txt</code> and look at the result one screen at a time with <code>sort 10000_lines_b.txt | more</code>. The <code>|</code> symbol is a <b>pipe</b>: it sends the output of one program into the next one. Empty lines sort to the top, so look at the first line that has text on it. The 12th character is the first letter of the last word on that line.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>sort and a pipe</div>
+    <ol class="steps">
+      <li data-task="t-sort" data-auto="term:command line~sort 10000_lines_b">Sort the file and send the result to <code>more</code>. <button class="do showme" type="button" data-term="sort 10000_lines_b.txt | more">show me</button></li>
+      <li data-task="t-c12" data-check="word:12-12">Type the 12th character into its box.</li>
+    </ol>
+  </div>
+  <p class="hint">To save the sorted lines in a new file, send the output to the file with <code>&gt;</code>: <code>sort 10000_lines_b.txt &gt; sorted.txt</code>.</p>
+
+  <h2 id="t-grep">4.3 Find words in a file</h2>
+  <p><code>grep &lt;word&gt; &lt;filename&gt;</code> prints every line of a file that contains a word, or a more general pattern. The 13th character is the first letter of the second word in a line that contains <i>fool</i>.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>grep</div>
+    <ol class="steps">
+      <li data-task="t-grep" data-auto="term:command name=grep line~fool">Find the lines that contain <i>fool</i>. <button class="do showme" type="button" data-term="grep fool 10000_lines_b.txt">show me</button></li>
+      <li data-task="t-c13" data-check="word:13-13">Type the 13th character into its box.</li>
+    </ol>
+  </div>
+  <p class="hint"><code>grep</code> can search many files at once: <code>grep fool *</code> searches every file in the directory.</p>
+  <div class="word" data-from="11" data-to="13"></div>
+  <div class="q" data-q="q1-4" data-label="Q1.4">
+    <div class="q-text">What are characters 11 to 13?</div>
+    <div class="q-model"><p><b>SPA</b>. The diff output ends “…why do you seek the Way?”, so the third word from the end is <i>seek</i> (S). The first sorted line with text on it ends with <i>program?”</i> (P). The line with <i>fool</i> reads “Many,” admitted the visiting programmer…, so its second word is <i>admitted</i> (A).</p></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     5 · UNPACK ARCHIVES
+     ===================================================================== -->
+<section class="chapter" id="archives" data-num="5" data-title="Archives" data-bench="terminal" hidden>
+  <h1>Unpack archives</h1>
+  <div class="meta-row"><span class="pill time">About 5 minutes</span><span class="pill">Characters 14 and 15</span></div>
+  <p class="lede">You will often meet files that are packed together (archived) or compressed, or both. The file extension tells you which command unpacks them.</p>
+  <pre class="code" data-run="term-run">cd ~/unix_tutorial/exercise_5</pre>
+  <table class="table">
+    <tr><th>Extension</th><th>What it is</th><th>Unpack with</th></tr>
+    <tr><td><code>.zip</code></td><td>zip archive</td><td><code>unzip &lt;file&gt;.zip</code></td></tr>
+    <tr><td><code>.tar</code></td><td>tar archive</td><td><code>tar -xf &lt;file&gt;.tar</code></td></tr>
+    <tr><td><code>.tar.gz</code>, <code>.tgz</code></td><td>compressed tar archive</td><td><code>tar -xf &lt;file&gt;.tar.gz</code></td></tr>
+    <tr><td><code>.gz</code></td><td>one compressed file</td><td><code>gunzip &lt;file&gt;.gz</code></td></tr>
+  </table>
+  <p>Characters 14 and 15 are in <code>wrapped.zip</code>, which has been wrapped several times. Unpack it one layer at a time. After each step, use <code>ls</code> to see what came out, and look at the extension to choose the next command.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Unwrap it</div>
+    <ol class="steps">
+      <li data-task="a-cd" data-auto="term:command cwd=~/unix_tutorial/exercise_5 code=0">Go to <code>~/unix_tutorial/exercise_5</code>. <button class="do showme" type="button" data-term="cd ~/unix_tutorial/exercise_5">show me</button></li>
+      <li data-task="a-unzip" data-auto="term:command name=unzip code=0">Unpack the zip file.</li>
+      <li data-task="a-tar" data-auto="term:command name=tar line~x code=0">Unpack the tar archive that came out of it.</li>
+      <li data-task="a-gunzip" data-auto="term:command name=gunzip code=0||term:command name=gzip line~-d code=0">Uncompress the <code>.gz</code> file, which is in the directory that came out of the tar archive.</li>
+      <li data-task="a-read" data-auto="term:command line~solution.txt code=0">Read the text file that is left.</li>
+      <li data-task="a-c1415" data-check="word:14-15">Type characters 14 and 15 into their boxes.</li>
+    </ol>
+  </div>
+  <p class="hint">To pack a directory and everything in it, use <code>tar -cf backup.tar &lt;directory&gt;</code>; <code>gzip backup.tar</code> then compresses it to <code>backup.tar.gz</code>.</p>
+  <div class="word" data-from="14" data-to="15"></div>
+  <div class="q" data-q="q1-5" data-label="Q1.5">
+    <div class="q-text">What are characters 14 and 15, and which commands did you need to reach them?</div>
+    <div class="q-model"><p><b>TA</b>. <code>unzip wrapped.zip</code> gives <code>wrapped.tar</code>; <code>tar -xf wrapped.tar</code> gives a directory <code>solution</code> containing <code>solution.txt.gz</code>; <code>gunzip solution/solution.txt.gz</code> gives <code>solution.txt</code>, which says T and A.</p></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     6 · RUN USEFUL PROGRAMS
+     ===================================================================== -->
+<section class="chapter" id="programs" data-num="6" data-title="Programs" data-bench="terminal" hidden>
+  <h1>Run useful programs</h1>
+  <div class="meta-row"><span class="pill time">About 15 minutes</span><span class="pill">Characters 16 to 22</span></div>
+  <p class="lede">You will change who may do what with a file, see how full the disk is, set an environment variable, check the internet connection and see which programs are running.</p>
+  <pre class="code" data-run="term-run">cd ~/unix_tutorial/exercise_6</pre>
+
+  <h2 id="p-chmod">6.1 Change who may do what with a file</h2>
+  <p>Every file has separate permissions to <b>r</b>ead, <b>w</b>rite and e<b>x</b>ecute (run) it. <code>ls -l</code> shows them as three groups of three: for the file's owner, for a group of users, and for everyone else. <code>check_permissions</code> has no <code>x</code>, so nobody may run it yet. <code>chmod</code> changes permissions: <code>chmod a+x &lt;file&gt;</code> lets all users run a file, and <code>chmod u-w &lt;file&gt;</code> stops you, the owner, from changing it, which protects it from accidents. Make <code>check_permissions</code> executable and run it for characters 16 and 17.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Permissions</div>
+    <ol class="steps">
+      <li data-task="p-lsl" data-auto="term:command line~ls -l cwd=~/unix_tutorial/exercise_6 code=0">Go to <code>~/unix_tutorial/exercise_6</code> and look at the permissions with <code>ls -l</code>. <button class="do showme" type="button" data-term="ls -l">show me</button></li>
+      <li data-task="p-denied" data-auto="term:command line~check_permissions code=126">Try to run <code>./check_permissions</code> before you change anything, and read what the terminal says.</li>
+      <li data-task="p-chmod" data-auto="term:command name=chmod line~check_permissions code=0">Make it executable with <code>chmod a+x</code>. <button class="do showme" type="button" data-term="chmod a+x check_permissions">show me</button></li>
+      <li data-task="p-run" data-auto="p1:char n=16">Run it. <button class="do showme" type="button" data-term="./check_permissions">show me</button></li>
+      <li data-task="p-c1617" data-check="word:16-17">Type characters 16 and 17 into their boxes.</li>
+    </ol>
+  </div>
+  <p class="hint"><code>chmod -R</code> changes the permissions of a directory and everything in it.</p>
+
+  <h2 id="p-df">6.2 How much disk space is left?</h2>
+  <p><code>df</code> lists the disks, how big they are and how full they are. With <code>-h</code> it shows sizes in K, M and G instead of blocks of 1,024 bytes. Your home directory is on the disk mounted at <code>/home</code> if there is one, and otherwise on <code>/</code> (the root). <code>./check_disk</code> asks how full the root disk is, as a percentage from the Use% column, and gives the 18th character.</p>
+  <p class="hint">On this page the disk is the storage that your browser gives the site, where your files are kept, so the numbers are small next to those of the VM.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>df</div>
+    <ol class="steps">
+      <li data-task="p-dfh" data-auto="term:command name=df code=0">Run <code>df -h</code> and find the Use% of <code>/</code>. <button class="do showme" type="button" data-term="df -h">show me</button></li>
+      <li data-task="p-disk" data-auto="p1:char n=18">Run <code>./check_disk</code> and give it that percentage. <button class="do showme" type="button" data-term="./check_disk">show me</button></li>
+      <li data-task="p-c18" data-check="word:18-18">Type the 18th character into its box.</li>
+    </ol>
+  </div>
+
+  <h2 id="p-env">6.3 Set an environment variable</h2>
+  <p>Programs read some of their settings from <b>environment variables</b>. Set one with <code>export</code>; it only exists in the terminal window where you set it. <code>env</code> lists all of them, and <code>grep</code> picks out the one you want. Then run <code>./check_variable</code> for the 19th character.</p>
+  <pre class="code" data-run="term">export SOLUTION=6.3
+env | grep SOLUTION</pre>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>A variable</div>
+    <ol class="steps">
+      <li data-task="p-export" data-auto="term:command name=export line~solution=6.3 code=0">Set the variable with <code>export SOLUTION=6.3</code>. <button class="do showme" type="button" data-term="export SOLUTION=6.3">show me</button></li>
+      <li data-task="p-envgrep" data-auto="term:command line~env code=0 line~solution">Check it with <code>env | grep SOLUTION</code>. <button class="do showme" type="button" data-term="env | grep SOLUTION">show me</button></li>
+      <li data-task="p-var" data-auto="p1:char n=19">Run <code>./check_variable</code>. <button class="do showme" type="button" data-term="./check_variable">show me</button></li>
+      <li data-task="p-c19" data-check="word:19-19">Type the 19th character into its box.</li>
+    </ol>
+  </div>
+  <p class="hint">To set a variable in every new terminal, add the <code>export</code> line to the hidden file <code>.bashrc</code> in your home directory. <code>env | grep PATH</code> shows your PATH, the list of directories where Linux looks for programs.</p>
+
+  <h2 id="p-ping">6.4 Is the internet working?</h2>
+  <p><code>ping</code> sends small messages to a server and reports how long each one takes to come back, which is a quick way to check the internet connection. <code>-c 4</code> stops after four messages; without it, press <span class="kbd">Ctrl</span>+<span class="kbd">C</span> to stop. The first line shows the server's <b>IP address</b>: four numbers separated by dots. Run <code>./check_ping</code> and enter the address for the 20th character.</p>
+  <p class="hint">A web page cannot send ping's messages. Here ping looks up the server's real address, prints it in the first line as ping does, and then times web requests to the server instead.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>ping</div>
+    <ol class="steps">
+      <li data-task="p-pingrun" data-auto="term:command name=ping">Run <code>ping -c 4 www.google.com</code>. <button class="do showme" type="button" data-term="ping -c 4 www.google.com">show me</button></li>
+      <li data-task="p-pingchk" data-auto="p1:char n=20">Run <code>./check_ping</code> and give it the IP address. <button class="do showme" type="button" data-term="./check_ping">show me</button></li>
+      <li data-task="p-c20" data-check="word:20-20">Type the 20th character into its box.</li>
+    </ol>
+  </div>
+
+  <h2 id="p-top">6.5 What is running?</h2>
+  <p><code>top</code> lists the programs running on the computer and updates the list every few seconds. <span class="kbd">Shift</span>+<span class="kbd">P</span> sorts them by how much processor time they use, <span class="kbd">Shift</span>+<span class="kbd">M</span> by memory, and <span class="kbd">q</span> quits. The last two characters are the first two letters of the second word in the highlighted bar of column names.</p>
+  <p class="hint">A web page cannot see the other programs on your computer, so top here lists the terminal's own: the shell, bash, and top itself.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>top</div>
+    <ol class="steps">
+      <li data-task="p-top" data-auto="term:command name=top">Run <code>top</code>, find the highlighted bar of column names, and quit with <span class="kbd">q</span>. <button class="do showme" type="button" data-term="top">show me</button></li>
+      <li data-task="p-c2122" data-check="word:21-22">Type characters 21 and 22 into their boxes.</li>
+    </ol>
+  </div>
+  <p class="hint">To stop one of your own programs, for example one that has stopped responding, use <code>kill &lt;PID&gt;</code>, where the PID is the number in the first column of top. You can only stop your own programs.</p>
+  <div class="word" data-from="16" data-to="22"></div>
+  <div class="q" data-q="q1-6" data-label="Q1.6">
+    <div class="q-text">What are characters 16 to 22?</div>
+    <div class="q-model"><p><b>GONICUS</b>. G and O come from <code>./check_permissions</code> after <code>chmod a+x check_permissions</code>. N comes from <code>./check_disk</code> with the Use% of <code>/</code> from <code>df</code>, I from <code>./check_variable</code> after <code>export SOLUTION=6.3</code>, and C from <code>./check_ping</code> with an IP address from <code>ping</code>. U and S: the second column name in top is USER.</p></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     7 · THE WORD
+     ===================================================================== -->
+<section class="chapter" id="word" data-num="7" data-title="The word" data-bench="terminal" hidden>
+  <h1>The hidden word</h1>
+  <div class="meta-row"><span class="pill time">About 5 minutes</span></div>
+  <p class="lede">Here are all 22 boxes. Fill in any that are still empty, then say what the word is.</p>
+  <div class="word" data-from="1" data-to="22"></div>
+  <p class="word-done" hidden><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg> All 22 characters are right.</p>
+  <div class="activity">
+    <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>The whole word</div>
+    <ol class="steps">
+      <li data-task="w-all" data-check="word:1-22">All 22 boxes are green.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="q1-7" data-label="Q1.7">
+    <div class="q-text">What is the 22-character word, and what is it?</div>
+    <div class="q-model"><p><b>APTENODYTESPATAGONICUS</b>, that is <i>Aptenodytes patagonicus</i>, the king penguin. It fits the hints in the files (an animal, usually well dressed, about three million of them) and a Linux tutorial: Tux, the Linux mascot, is a penguin.</p></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     8 · GOING FURTHER
+     ===================================================================== -->
+<section class="chapter" id="further" data-num="8" data-title="Further" data-bench="terminal" hidden>
+  <h1>Going further</h1>
+  <div class="meta-row"><span class="pill ext">Extension</span><span class="pill time">About 10 minutes</span></div>
+  <p class="lede">Four commands you will use often in the other practicals. Try them in <code>exercise_4</code>.</p>
+  <div class="optional">
+    <div class="activity">
+      <div class="act-t"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Counting, the start and end of a file, and your history</div>
+      <ol class="steps">
+        <li data-task="g-cd" data-auto="term:command cwd=~/unix_tutorial/exercise_4 code=0">Go to <code>~/unix_tutorial/exercise_4</code>. <button class="do showme" type="button" data-term="cd ~/unix_tutorial/exercise_4">show me</button></li>
+        <li data-task="g-wc" data-auto="term:command name=wc line~10000_lines code=0"><code>wc -l 10000_lines.txt</code> counts the lines of a file. Is the file name honest? <button class="do showme" type="button" data-term="wc -l 10000_lines.txt">show me</button></li>
+        <li data-task="g-head" data-auto="term:command name=head code=0"><code>head -n 5 foo_long.txt</code> shows the first five lines of a file. <button class="do showme" type="button" data-term="head -n 5 foo_long.txt">show me</button></li>
+        <li data-task="g-tail" data-auto="term:command name=tail line~foo_long code=0"><code>tail -n 3 foo_long.txt</code> shows the last three. <button class="do showme" type="button" data-term="tail -n 3 foo_long.txt">show me</button></li>
+        <li data-task="g-hist" data-auto="term:command line~history code=0"><code>history | tail -n 5</code> lists the last five commands you typed. <button class="do showme" type="button" data-term="history | tail -n 5">show me</button></li>
+        <li data-task="g-find" data-auto="term:command line~find code=0 line~wc">Count the text files in the whole tutorial with <code>find</code> and a pipe: <code>find ~/unix_tutorial -name "*.txt" | wc -l</code>. <button class="do showme" type="button" data-term='find ~/unix_tutorial -name "*.txt" | wc -l'>show me</button></li>
+      </ol>
+    </div>
+    <div class="q" data-q="g-lines" data-label="Q1.8" data-accept="^\D*43\D*$" data-hint="count the lines with wc -l">
+      <div class="q-text">How many lines does <code>10000_lines.txt</code> have?</div>
+      <div class="q-model"><p><b>43</b>. A file's name says nothing reliable about what is in it: check with <code>wc -l</code>.</p></div>
+    </div>
+    <div class="q" data-q="g-find" data-label="Q1.9">
+      <div class="q-text">How many <code>.txt</code> files did <code>find</code> count, and why might your number differ from your neighbour's?</div>
+      <div class="q-model"><p>A freshly unpacked tutorial has 12 <code>.txt</code> files. Most people count a few more, because of the files they made along the way (the file with the phrase in <code>exercise_2</code>, the copy of <code>code.txt</code>, <code>solution.txt</code> from the archive) and fewer for the ones they deleted (<code>junk.txt</code>).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     ★ · COMMANDS
+     ===================================================================== -->
+<section class="chapter" id="commands" data-num="★" data-title="Commands" data-bench="terminal" hidden>
+  <h1>The commands of this practical</h1>
+  <p class="lede">Every command used above, in one place.</p>
+  <table class="table">
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>pwd</code></td><td>Print the working directory: where am I?</td></tr>
+    <tr><td><code>ls</code>, <code>ls -a</code>, <code>ls -l</code>, <code>ls -lh</code></td><td>List files; hidden ones too; in long format, with permissions, sizes and dates; with sizes in K, M and G</td></tr>
+    <tr><td><code>cd DIR</code>, <code>cd ..</code>, <code>cd</code>, <code>cd ~/DIR</code></td><td>Go into a directory; up one level; home; to a directory below home, from anywhere</td></tr>
+    <tr><td><code>./PROGRAM</code></td><td>Run a program that is in the directory you are in</td></tr>
+    <tr><td><code>cat FILE</code>, <code>more FILE</code>, <code>less FILE</code></td><td>Print a file; show it one screen at a time (space for the next screen, q to quit)</td></tr>
+    <tr><td><code>head -n 5 FILE</code>, <code>tail -n 3 FILE</code></td><td>The first 5 lines of a file; the last 3</td></tr>
+    <tr><td><code>nano FILE</code></td><td>Edit a file: Ctrl+O saves, Ctrl+X leaves</td></tr>
+    <tr><td><code>mkdir DIR</code>, <code>cp FILE DEST</code>, <code>mv FILE DEST</code></td><td>Make a directory; copy a file; move or rename it</td></tr>
+    <tr><td><code>rm FILE</code>, <code>rm *.dat</code>, <code>rmdir DIR</code>, <code>rm -r DIR</code></td><td>Delete a file; all files that match a wildcard; an empty directory; a directory and everything in it</td></tr>
+    <tr><td><code>diff A B</code></td><td>Show how two files differ</td></tr>
+    <tr><td><code>sort FILE</code>, <code>sort FILE | more</code>, <code>sort FILE &gt; OUT</code></td><td>Sort the lines of a file; send them through a pipe to another program; into a file</td></tr>
+    <tr><td><code>grep WORD FILE</code>, <code>grep WORD *</code></td><td>The lines of a file that contain a word; in every file of the directory</td></tr>
+    <tr><td><code>wc -l FILE</code></td><td>Count the lines of a file</td></tr>
+    <tr><td><code>unzip F.zip</code>, <code>tar -xf F.tar</code>, <code>gunzip F.gz</code></td><td>Unpack a zip archive; a tar archive (or a <code>.tar.gz</code>); uncompress one file</td></tr>
+    <tr><td><code>tar -cf B.tar DIR</code>, <code>gzip B.tar</code></td><td>Pack a directory into a tar archive; compress a file</td></tr>
+    <tr><td><code>chmod a+x FILE</code>, <code>chmod u-w FILE</code></td><td>Let everyone run a file; stop yourself from changing it</td></tr>
+    <tr><td><code>df -h</code></td><td>How big the disks are and how full</td></tr>
+    <tr><td><code>export NAME=value</code>, <code>env</code></td><td>Set an environment variable; list them all</td></tr>
+    <tr><td><code>ping -c 4 HOST</code></td><td>Check that a server answers, and how fast</td></tr>
+    <tr><td><code>top</code>, <code>kill PID</code></td><td>The programs that are running (q quits); stop one of your own</td></tr>
+    <tr><td><code>find DIR -name "*.txt"</code></td><td>Find files by name, in a directory and all the directories below it</td></tr>
+    <tr><td><code>history</code></td><td>The commands you typed</td></tr>
+    <tr><td><code>man COMMAND</code></td><td>The manual page of a command</td></tr>
+  </table>
+  <p>In this terminal you can also save a file or a folder to your computer with <code>download FILE</code>.</p>
+</section>
+
+    </aside>
+
+    <div class="splitter" role="separator" aria-orientation="vertical" title="Drag to change the width; double-click to reset it"></div>
+
+    <section class="bench" aria-label="Workbench">
+      <div class="wb-tabs" role="tablist">
+        <button class="wb-tab rail-btn" type="button" id="helpRail" title="Show the instructions (Ctrl+\)" hidden><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 10l2 2-2 2"/></svg><span>Instructions</span></button>
+        <button class="wb-tab on" type="button" role="tab" data-wb="terminal" title="Terminal"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-5-6-5M12 19h8"/></svg><span class="lbl">Terminal</span><span class="dot"></span></button>
+      </div>
+      <div class="wb-body">
+        <div class="wb-pane" data-wb="terminal"><div id="termRoot"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<noscript><p style="padding:20px">This page needs JavaScript.</p></noscript>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/vfs.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/shell-lang.js"></script>
+<script src="assets/js/tools-wasm.js"></script>
+<script src="assets/js/shell-extra.js"></script>
+<script src="assets/js/shell-wb.js"></script>
+<script src="assets/js/terminal.js"></script>
+<script src="assets/js/project.js"></script>
+<script src="assets/js/gm5-term.js"></script>
+<script src="assets/js/p1-files.js"></script>
+<script src="assets/js/practical.js"></script>
+<script src="assets/js/page-p1.js"></script>
+<script src="assets/js/app-gm5.js"></script>
+</body>
+</html>
