@@ -105,6 +105,8 @@ def licenses(site, programs, notes):
         shutil.copytree(os.path.join(src, 'grep-perl-build'), os.path.join(dst, 'grep-perl-build'), dirs_exist_ok=True)
     if 'bowtie2' in programs:
         shutil.copytree(os.path.join(src, 'bowtie2-build'), os.path.join(dst, 'bowtie2-build'), dirs_exist_ok=True)
+    if any(p in programs for p in ('bwa', 'mosdepth', 'delly', 'cutadapt', 'pyodide')):
+        shutil.copytree(os.path.join(src, 'genomics-wasm-build'), os.path.join(dst, 'genomics-wasm-build'), dirs_exist_ok=True)
     archives = []
     for p in programs:
         archives += SOURCES.get(p, [])

@@ -62,6 +62,7 @@ body.gm5 .tut.help-pane { display: block; overflow: auto; }
 .chapter table.table th, .chapter table.table td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
 .chapter table.table th { font-size: 0.8rem; color: var(--muted); font-weight: 700; background: var(--panel-2); }
 .chapter .code-box { max-width: 100%; }
+body.gm5 .tut .chapter .table td code { white-space: normal; overflow-wrap: anywhere; }
 .chapter dl.cmds { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0.6em 0 1em; font-size: 0.93rem; }
 .chapter dl.cmds dt { font-family: var(--mono); font-size: 0.88rem; }
 .chapter dl.cmds dd { margin: 0; color: var(--ink-2); }
@@ -103,6 +104,52 @@ body.gm5 .tut.help-pane { display: block; overflow: auto; }
   body.gm5 { overflow: visible; }
   .ch-nav .help-collapse { display: none; }
 }
+
+/* ---------------- Practicals 2 to 7: the pages of the site, in the top bar ---------------- */
+.progress-label { white-space: nowrap; }
+.page-nav { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 9px; background: #0b1d2d; border: 1px solid #23435c; flex: none; }
+.page-nav .pn-lead { color: #8fa8bb; font-size: 0.76rem; padding: 0 4px 0 8px; }
+.pn-link { min-width: 28px; height: 26px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #cfe0ec; font-size: 0.84rem; font-weight: 650; text-decoration: none; font-variant-numeric: tabular-nums; }
+.pn-link:hover { background: #1c3a52; color: #fff; text-decoration: none; }
+.pn-link.on { background: #eaf2f8; color: #10263a; }
+.pn-link:focus-visible { outline: 2px solid #7fd67a; outline-offset: 1px; }
+@media (max-width: 1100px) {
+  .page-nav .pn-lead { display: none; }
+}
+@media (max-width: 760px) {
+  .page-nav { display: none; }
+}
+
+/* the read files: what is there, and a way to add them */
+.gm5-reads { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--panel-2); margin: 0.8em 0 1.2em; }
+.reads-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.reads-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; margin: 0; }
+.reads-list .rl-mark { grid-row: 1 / span 2; align-self: center; display: inline-flex; }
+.reads-list .rl-mark .ic { width: 16px; height: 16px; }
+.reads-list li.ok .rl-mark { color: var(--good); }
+.reads-list li.missing .rl-mark { color: var(--line-2); }
+.reads-list code { font-size: 0.82rem; overflow-wrap: anywhere; background: none; padding: 0; }
+.reads-list .rl-who { grid-column: 2; font-size: 0.8rem; color: var(--muted); }
+.reads-list .rl-size { grid-column: 3; grid-row: 1; font-size: 0.8rem; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.reads-list li.missing .rl-size { color: var(--muted); }
+.reads-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border: 1.5px dashed var(--line-2); border-radius: var(--radius-s); background: var(--panel); }
+.reads-drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.reads-msg { margin: 8px 0 0; font-size: 0.88rem; min-height: 1.3em; color: var(--ink-2); }
+.reads-msg:empty { display: none; }
+
+/* the commands that make a practical's starting files, for someone who skipped the one before */
+details.catchup { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); margin: 0.8em 0 1.2em; }
+details.catchup > summary { cursor: pointer; padding: 9px 14px; font-weight: 650; color: var(--ink-2); list-style-position: inside; }
+details.catchup > summary:hover { color: var(--accent); }
+details.catchup[open] > summary { border-bottom: 1px solid var(--line); }
+details.catchup > :not(summary) { margin-left: 14px; margin-right: 14px; }
+details.catchup > :last-child { margin-bottom: 12px; }
+
+/* the notebooks' AI buttons open the workbench's AI assistant, which these sites do not have */
+body.gm5 .nb-ai, body.gm5 .nb-fix { display: none !important; }
+
+/* the genome browser's help button opens the workbench's help pages, which this site does not have */
+.igv-bar .btn[title="Help for the genome browser"] { display: none; }
 
 /* ---------------- Practical 1: the boxes of the hidden word ---------------- */
 .word { display: flex; flex-wrap: wrap; gap: 6px 4px; margin: 0.8em 0 1.1em; }
